@@ -9,7 +9,7 @@
 
 | 平台 | 文件 | 要求 |
 | --- | --- | --- |
-| macOS（Apple Silicon） | [StarLaser-Studio-1.0.0-mac-arm64.zip](https://github.com/qiandaji/star-laser-studio/releases/download/v1.0.0/StarLaser-Studio-1.0.0-mac-arm64.zip)（约 119 MB） | macOS 12+，M 系列芯片（Intel 不支持） |
+| macOS（Apple Silicon） | [StarLaser-Studio-1.0.0-mac-arm64.zip](https://github.com/qiandaji/star-laser-studio/releases/download/v1.0.0/StarLaser-Studio-1.0.0-mac-arm64.zip)（约 119 MB） | macOS 13+，M 系列芯片（Intel 不支持） |
 | Android | [star-laser-android-1.0.0.apk](https://github.com/qiandaji/star-laser-studio/releases/download/v1.0.0/star-laser-android-1.0.0.apk)（约 0.76 MB） | Android 8.0+（minSdk 26），支持蓝牙 SPP |
 
 校验值见 [SHA256SUMS.txt](https://github.com/qiandaji/star-laser-studio/releases/download/v1.0.0/SHA256SUMS.txt)。
