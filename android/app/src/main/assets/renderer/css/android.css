@@ -1,0 +1,290 @@
+/* StarLaser Studio — Android WebView 适配样式。
+   全部规则限定在 body.android / body.android.mobile 之下，桌面版渲染不受影响。 */
+
+.android-only { display: none !important; }
+body.android .android-only { display: inline-flex !important; }
+
+/* ===== Android 基础（手机与平板通用） ===== */
+body.android {
+  font-size: 14px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+body.android input, body.android textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+body.android input, body.android select, body.android textarea { font-size: 16px; }
+body.android #app {
+  height: 100vh;
+  height: 100dvh;
+  grid-template-rows: 44px 50px minmax(0, 1fr) auto;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+body.android #menubar {
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+body.android #menubar::-webkit-scrollbar,
+body.android #toolbar::-webkit-scrollbar { display: none; }
+body.android .menu-btn { padding: 0 14px; font-size: 14px; min-height: 40px; }
+body.android #brand { font-size: 13px; }
+body.android .menu-pop { max-height: 72vh; overflow-y: auto; padding: 6px; }
+body.android .menu-item { padding: 10px 12px; font-size: 14px; min-height: 42px; align-items: center; }
+body.android #toolbar {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 0 8px;
+  gap: 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+body.android .tb-group { flex-shrink: 0; gap: 6px; }
+body.android .tb-btn { height: 38px; min-height: 36px; padding: 0 12px; font-size: 14px; }
+body.android .tb-label { font-size: 13px; }
+body.android .tb-value { font-size: 13px; }
+body.android #power-slider { width: 110px; height: 36px; }
+body.android #port-select { max-width: 260px; min-width: 140px; height: 38px; }
+body.android #baud-select { width: 100px; height: 38px; }
+body.android .sl-select, body.android .sl-input { height: 36px; min-height: 34px; }
+body.android textarea.sl-input { height: 88px; line-height: 1.5; }
+body.android .sl-btn { min-height: 36px; height: auto; padding: 6px 14px; font-size: 14px; }
+body.android .mini-btn { min-height: 34px; height: 34px; padding: 0 10px; font-size: 13px; }
+body.android .sl-hint { font-size: 13px; line-height: 1.55; }
+body.android .sl-confirm-text { font-size: 14px; line-height: 1.7; }
+body.android .panel-head { font-size: 13px; padding: 9px 10px; }
+body.android .layer-item { min-height: 44px; padding: 6px 8px; font-size: 14px; }
+body.android .layer-item .li-sub { font-size: 12px; }
+body.android .layer-item .li-btn { min-width: 36px; min-height: 36px; font-size: 16px; padding: 0; }
+body.android .quick-btn { min-height: 40px; height: 40px; font-size: 14px; }
+body.android .quick-toggle { min-height: 36px; font-size: 14px; }
+body.android .tab { height: 42px; font-size: 14px; }
+body.android .tab-body { padding: 12px; }
+body.android .section-title { font-size: 13.5px; margin: 14px 0 8px; }
+body.android .sl-field { min-height: 40px; margin: 8px 0; }
+body.android .sl-field-label { flex: 0 0 86px; font-size: 13px; }
+body.android .sl-check { min-height: 36px; font-size: 14px; }
+body.android .sl-row { gap: 8px; }
+body.android .jog-pad { grid-template-columns: repeat(3, 64px); grid-gap: 8px; }
+body.android .jog-pad button { height: 48px; font-size: 15px; }
+body.android .ov-row { min-height: 40px; }
+body.android .ov-row button { width: 40px; height: 36px; }
+body.android .console-log { font-size: 13px; line-height: 1.55; padding: 8px 9px; }
+body.android .console-input-row input { height: 36px; font-size: 16px; }
+body.android .console-input-row button { height: 36px; min-height: 36px; }
+body.android .custom-btn-row button.send { height: 38px; font-size: 14px; }
+body.android .custom-btn-row button { min-height: 36px; }
+body.android .sl-cbtn-name { height: 36px; }
+body.android .sl-cbtn-code { font-size: 13px; }
+body.android .sl-cbtn-send, body.android .sl-cbtn-del { height: 38px; }
+body.android #custom-buttons-host { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+body.android #statusbar { height: auto; min-height: 26px; font-size: 12px; flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); }
+body.android #toast-host { right: 10px; left: 10px; bottom: calc(36px + env(safe-area-inset-bottom)); align-items: center; }
+body.android .sl-toast { max-width: 100%; font-size: 13px; padding: 10px 14px; }
+body.android .sl-modal-overlay { padding: 10px; padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+body.android .sl-modal { max-width: calc(100vw - 16px); max-height: calc(100vh - 20px); width: auto; min-width: min(320px, calc(100vw - 16px)); }
+body.android .sl-modal-header { padding: 12px 14px; }
+body.android .sl-modal-title { font-size: 15px; }
+body.android .sl-modal-close { width: 40px; height: 40px; font-size: 18px; }
+body.android .sl-modal-body { padding: 12px; -webkit-overflow-scrolling: touch; }
+body.android .sl-modal-actions { flex-wrap: wrap; gap: 8px; }
+body.android .sl-lib-actions .sl-btn { height: 34px; padding: 0 10px; font-size: 13px; }
+body.android .sl-lib-fav { width: 36px; height: 34px; }
+body.android .sl-lib-grid { max-height: min(60vh, 560px); grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+body.android .sl-cfg-table { font-size: 13px; }
+body.android .sl-cfg-table tbody td { padding: 5px 8px; }
+body.android .sl-cfg-input { height: 34px; font-size: 14px; }
+body.android .sl-cfg-table-wrap { max-height: min(56vh, 520px); }
+body.android .sl-lib-search { height: 36px; }
+
+/* 画布与 HUD */
+body.android #preview-wrap { touch-action: none; }
+body.android #preview-canvas { touch-action: none; -webkit-tap-highlight-color: transparent; }
+body.android #preview-hud { font-size: 12px; gap: 8px; bottom: 10px; }
+body.android #preview-hud .mini-btn { min-width: 40px; min-height: 40px; height: 40px; font-size: 15px; padding: 0 8px; white-space: nowrap; flex: 0 0 auto; }
+body.android.mobile #preview-hud .hud-android-hint { display: none; }
+body.android #zoom-label { width: 52px; }
+body.android .hud-pc-hint { display: none; }
+body.android .hud-android-hint { display: inline; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+
+/* ===== 手机触屏界面（仅 body.android.mobile；由 js/ui/android-ui.js 注入 DOM） ===== */
+#sl-appbar, #sl-dock, #sl-sheet-root { display: none; }
+body.android.mobile #menubar,
+body.android.mobile #toolbar,
+body.android.mobile #statusbar { display: none !important; }
+body.android.mobile { --sl-nav-h: 54px; }
+body.android.mobile #app { grid-template-rows: 48px minmax(0, 1fr) auto; padding-left: 0; padding-right: 0; }
+body.android.mobile #workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+body.android.mobile #center { grid-column: 1; grid-row: 1; width: 100%; height: 100%; display: flex; }
+body.android.mobile #preview-wrap { width: 100%; height: 100%; }
+body.android.mobile #preview-hud { left: 8px; right: 8px; bottom: 8px; flex-wrap: nowrap; }
+body.android.mobile #preview-hud #hud-info { display: none; }
+body.android.mobile #toast-host { left: 12px; right: 12px; top: 58px; bottom: auto; align-items: center; }
+body.android.mobile .sl-toast { max-width: 100%; }
+
+/* --- 顶部栏 --- */
+body.android.mobile #sl-appbar {
+  display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 8px 0 4px;
+  background: var(--panel-2); border-bottom: 1px solid var(--border);
+}
+.sl-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+.sl-icon-btn:active { background: var(--panel); }
+.sl-app-title-wrap { flex: 1 1 auto; min-width: 0; line-height: 1.25; }
+.sl-app-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-app-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-conn-chip {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+  border-radius: 17px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 12.5px;
+  max-width: 44vw; overflow: hidden; white-space: nowrap;
+}
+.sl-conn-chip .sl-chip-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.sl-conn-chip.connected .sl-chip-dot { background: var(--ok); }
+body.android.mobile.sl-streaming .sl-conn-chip .sl-chip-dot { animation: slPulse 1s ease-in-out infinite; }
+@keyframes slPulse { 50% { opacity: .35; } }
+
+/* --- 底部操作坞 --- */
+body.android.mobile #sl-dock { display: flex; flex-direction: column; background: var(--panel); border-top: 1px solid var(--border); }
+.sl-statusline { display: flex; align-items: center; gap: 10px; min-height: 22px; padding: 2px 12px 0; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sl-statusline .sl-prog { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-statusline .sl-pos { margin-left: auto; flex: 0 0 auto; white-space: nowrap; }
+.sl-actions { padding: 6px 10px; }
+body.android.mobile #sl-actions .tb-group { display: flex; flex-wrap: nowrap; gap: 8px; width: 100%; min-width: 0; }
+body.android.mobile #sl-actions .tb-btn {
+  flex: 1 1 0; min-width: 0; height: 46px; padding: 0 6px; border-radius: 12px; font-size: 15px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; white-space: nowrap;
+}
+body.android.mobile #sl-actions #btn-send { flex: 1.7 1 0; }
+body.android.mobile #sl-actions .tb-btn.active { background: var(--panel-2); border-color: var(--border); color: var(--text); }
+body.android.mobile.sl-streaming:not(.sl-paused) #sl-actions #btn-pause,
+body.android.mobile.sl-streaming.sl-paused #sl-actions #btn-resume { background: var(--accent); border-color: var(--accent); color: #fff; }
+body.android.mobile:not(.sl-streaming) #sl-actions #btn-pause,
+body.android.mobile:not(.sl-streaming) #sl-actions #btn-resume,
+body.android.mobile:not(.sl-streaming) #sl-actions #btn-stop { display: none; }
+body.android.mobile.sl-streaming #sl-actions #btn-send,
+body.android.mobile.sl-streaming #sl-actions #btn-frame,
+body.android.mobile.sl-streaming #sl-actions #btn-focus { display: none; }
+.sl-nav { position: relative; z-index: 960; display: flex; border-top: 1px solid var(--border-soft); background: var(--panel-2); }
+.sl-nav-btn {
+  flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  height: 54px; border: 0; background: transparent; color: var(--muted); font-size: 11px; -webkit-tap-highlight-color: transparent;
+}
+.sl-nav-btn .sl-nav-ico { display: inline-flex; }
+.sl-nav-btn:active { background: var(--panel); }
+.sl-nav-btn.active { color: var(--accent); }
+
+/* --- 键盘弹出：交给面板抽屉 --- */
+body.android.mobile.sl-ime-open #sl-appbar,
+body.android.mobile.sl-ime-open #sl-dock { display: none; }
+body.android.mobile.sl-ime-open #app { grid-template-rows: minmax(0, 1fr); }
+body.android.mobile.sl-ime-open #sl-dock { grid-row: 2; }
+body.android.mobile.sl-ime-open #sl-sheet { max-height: 100vh; bottom: 0; }
+body.android.mobile.sl-ime-open.sl-sheet-panel #sl-sheet { height: 100vh; }
+
+/* --- 底部抽屉 --- */
+body.android.mobile #sl-sheet-root { display: none; position: fixed; inset: 0; z-index: 950; }
+body.android.mobile.sl-sheet-open #sl-sheet-root { display: block; }
+body.android.mobile .sl-sheet-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .55); }
+body.android.mobile #sl-sheet {
+  position: absolute; left: 0; right: 0; bottom: var(--sl-nav-h, 0px); display: flex; flex-direction: column;
+  max-height: 82vh; overflow: hidden; background: var(--panel); color: var(--text);
+  border-top: 1px solid var(--border); border-radius: 18px 18px 0 0; box-shadow: 0 -10px 34px rgba(0, 0, 0, .55);
+}
+body.android.mobile.sl-sheet-panel #sl-sheet { height: 78vh; }
+.sl-sheet-grip { flex: 0 0 auto; width: 38px; height: 4px; border-radius: 2px; background: var(--border); margin: 7px auto 0; }
+.sl-sheet-head { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 16px; min-height: 44px; }
+.sl-sheet-title { flex: 1 1 auto; font-size: 16px; font-weight: 700; }
+body.android.mobile .sl-sheet-close { width: 44px; height: 44px; }
+body.android.mobile #sl-sheet-tabs { display: none; gap: 2px; padding: 0 10px 8px; border-bottom: 1px solid var(--border-soft); flex: 0 0 auto; }
+body.android.mobile.sl-sheet-panel #sl-sheet-tabs { display: flex; }
+.sl-panel-tab { flex: 1 1 0; min-width: 0; height: 38px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; -webkit-tap-highlight-color: transparent; }
+.sl-panel-tab.active { background: var(--panel-2); color: var(--accent); }
+body.android.mobile #sl-sheet-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+body.android.mobile .sl-sheet-host { display: none; flex: 1 1 auto; min-height: 0; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 14px 18px; }
+body.android.mobile .sl-sheet-host.active { display: flex; }
+body.android.mobile #sl-sheet-panel.active { padding: 0; overflow: hidden; }
+.sl-sheet-section { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; margin: 14px 2px 6px; }
+.sl-sheet-hint { margin-top: 10px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.sl-sheet-btn {
+  width: 100%; height: 46px; margin-top: 10px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--text); font-size: 15px; font-weight: 600;
+}
+.sl-menu-row {
+  display: flex; align-items: center; gap: 6px; width: 100%; min-height: 46px; padding: 0 6px;
+  border: 0; border-bottom: 1px solid var(--border-soft); background: transparent; color: var(--text);
+  font-size: 15px; text-align: left; -webkit-tap-highlight-color: transparent;
+}
+.sl-menu-row:active { background: var(--panel-2); }
+.sl-menu-check { flex: 0 0 20px; color: var(--accent); font-size: 15px; }
+.sl-menu-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* --- 添加抽屉 --- */
+.sl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 6px; }
+.sl-tile {
+  display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 58px; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--panel-2); color: var(--text); text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.sl-tile:active { border-color: var(--accent); }
+.sl-tile:first-child { grid-column: 1 / -1; }
+.sl-tile-badge {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+}
+.sl-tile-text { display: flex; flex-direction: column; min-width: 0; }
+.sl-tile-title { font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.sl-tile-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.android.mobile #sl-sheet-add #quick-actions { border-top: 0; padding: 0; gap: 8px; }
+body.android.mobile #sl-sheet-add #quick-actions .quick-btn { height: 46px; font-size: 15px; border-radius: 12px; background: var(--panel-2); padding: 0 14px; }
+body.android.mobile #sl-sheet-add #quick-actions .quick-toggle { min-height: 44px; font-size: 14.5px; padding: 0 2px; }
+
+/* --- 连接抽屉 --- */
+body.android.mobile #sl-conn-host .tb-group { flex-wrap: wrap; gap: 8px; width: 100%; flex-shrink: 1; min-width: 0; padding-top: 4px; }
+body.android.mobile #sl-conn-host #port-select { flex: 1 1 100%; width: 100%; max-width: none; height: 46px; font-size: 15px; }
+body.android.mobile #sl-conn-host #baud-select { flex: 1 1 34%; width: auto; height: 46px; font-size: 15px; }
+body.android.mobile #sl-conn-host #btn-connect { flex: 1 1 40%; height: 46px; font-size: 15px; justify-content: center; }
+body.android.mobile #sl-conn-host #btn-bt-settings { flex: 1 1 100%; height: 44px; justify-content: center; }
+body.android.mobile #sl-conn-host #btn-port-warn { height: 44px; }
+
+/* --- 面板抽屉 --- */
+body.android.mobile #sl-sheet-panel > #right-panel,
+body.android.mobile #sl-sheet-panel > #left-panel { flex: 1 1 auto; min-height: 0; width: 100%; height: auto; border: 0; background: transparent; }
+body.android.mobile #sl-sheet-panel > #right-panel > #right-tabs { display: none; }
+body.android.mobile #sl-sheet-panel .sl-panel-off { display: none !important; }
+body.android.mobile #sl-sheet-panel .panel-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+body.android.mobile #sl-sheet-panel .tab-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 12px 18px; }
+body.android.mobile #sl-sheet-panel #tab-console { overflow: hidden; padding-bottom: 8px; }
+body.android.mobile #sl-sheet-panel #tab-laser, body.android.mobile #sl-sheet-panel #tab-props, body.android.mobile #sl-sheet-panel #tab-jog { display: block; }
+body.android.mobile #sl-sheet-panel #tab-console:not(.hidden) { display: flex; flex-direction: column; }
+body.android.mobile .sl-proj-head { display: none; }
+body.android.mobile #sl-power-host { flex: 0 0 auto; padding: 8px 12px 10px; border-bottom: 1px solid var(--border-soft); }
+body.android.mobile #sl-power-host:empty { display: none; }
+body.android.mobile #sl-power-host .tb-power { display: flex; align-items: center; gap: 10px; width: 100%; }
+body.android.mobile #sl-power-host .tb-power .tb-label { display: inline; font-size: 13.5px; flex: 0 0 auto; }
+body.android.mobile #sl-power-host #power-slider { flex: 1 1 auto; width: auto; height: 40px; }
+body.android.mobile #sl-power-host .tb-value { min-width: 44px; text-align: right; font-size: 14px; flex: 0 0 auto; }
+
+body.android #preview-hud #hud-info { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 1000px) {
+  body.android #workspace { min-height: 0; }
+}
+@media (max-height: 520px) {
+  body.android.mobile { --sl-nav-h: 44px; }
+  body.android.mobile #sl-appbar { height: 40px; flex-basis: 40px; }
+  body.android.mobile #app { grid-template-rows: 40px minmax(0, 1fr) auto; }
+  body.android.mobile .sl-statusline { display: none; }
+  body.android.mobile #sl-actions .tb-btn { height: 40px; font-size: 14px; }
+  body.android.mobile #sl-actions { padding: 6px 10px; }
+  body.android.mobile .sl-nav-btn { height: 44px; }
+}

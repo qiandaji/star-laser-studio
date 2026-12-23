@@ -1,0 +1,22 @@
+{
+  "name": "star-laser-studio",
+  "productName": "StarLaser Studio",
+  "version": "1.0.0",
+  "description": "星光4N6.5 / GRBL 1.1 蓝牙激光雕刻机的本机控制软件（仿 LaserGRBL）",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "e2e": "env -u ELECTRON_RUN_AS_NODE STARLASER_E2E=1 STARLASER_E2E_OUT=$PWD/e2e-out electron . --no-sandbox --disable-gpu --user-data-dir=/tmp/starlaser-e2e-ud",
+    "e2e:bt": "env -u ELECTRON_RUN_AS_NODE STARLASER_E2E_BT=1 STARLASER_E2E_OUT=$PWD/e2e-out-bt electron . --no-sandbox --disable-gpu --user-data-dir=/tmp/starlaser-bt-e2e-ud",
+    "build:mac": "bash scripts/build-mac-app.sh"
+  },
+  "dependencies": {
+    "fontkit": "^2.0.4",
+    "serialport": "^13.0.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

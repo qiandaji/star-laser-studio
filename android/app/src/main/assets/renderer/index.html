@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>星光激光雕刻 Studio</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/dialogs.css">
+<link rel="stylesheet" href="css/android.css">
+</head>
+<body data-scheme="default">
+<div id="app">
+  <header id="menubar">
+    <div class="menu-root" data-menu="grbl"><button class="menu-btn">Grbl</button></div>
+    <div class="menu-root" data-menu="file"><button class="menu-btn">文件</button></div>
+    <div class="menu-root" data-menu="tools"><button class="menu-btn">工具</button></div>
+    <div class="menu-root" data-menu="scheme"><button class="menu-btn">颜色方案</button></div>
+    <div class="menu-root" data-menu="help"><button class="menu-btn">帮助</button></div>
+    <div class="menu-spacer"></div>
+    <div id="brand">星光激光雕刻 Studio</div>
+  </header>
+
+  <div id="toolbar">
+    <div class="tb-group">
+      <select id="port-select" class="sl-select" title="串口"></select>
+      <select id="baud-select" class="sl-select" title="波特率">
+        <option value="115200">115200</option>
+        <option value="57600">57600</option>
+        <option value="250000">250000</option>
+        <option value="9600">9600</option>
+      </select>
+      <button id="btn-connect" class="tb-btn tb-primary" title="连接 / 断开">连接</button>
+      <button id="btn-bt-settings" class="tb-btn android-only" title="打开系统蓝牙设置（配对设备）">蓝牙设置</button>
+      <button id="btn-port-warn" class="tb-btn" style="display:none" title="端口诊断">⚠</button>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-group">
+      <button id="btn-open-file" class="tb-btn" title="打开图片 / G-code / SVG">打开文件</button>
+      <button id="btn-add-text" class="tb-btn" title="添加可编辑文字">添加文字 T</button>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-group">
+      <button id="btn-send" class="tb-btn tb-accent" title="发送当前内容到雕刻机">开始雕刻</button>
+      <button id="btn-frame" class="tb-btn" title="低功率沿实际雕刻区域外框走一圈，确认位置与大小">预览区域</button>
+      <button id="btn-focus" class="tb-btn" title="开启低功率激光常亮，用于手动调整透镜对焦">对焦</button>
+      <button id="btn-pause" class="tb-btn" title="暂停（Feed Hold !）">暂停</button>
+      <button id="btn-resume" class="tb-btn" title="继续（~）">继续</button>
+      <button id="btn-stop" class="tb-btn tb-danger" title="停止并软复位（Ctrl-X）">停止</button>
+    </div>
+    <div class="tb-spacer"></div>
+    <div class="tb-group tb-power">
+      <span class="tb-label">激光功率</span>
+      <input id="power-slider" type="range" min="0" max="100" step="1" value="80">
+      <span id="power-value" class="tb-value">80%</span>
+    </div>
+  </div>
+
+  <div id="workspace">
+    <aside id="left-panel">
+      <div class="panel-head">
+        <span>元素</span>
+        <button id="btn-add-image" class="mini-btn" title="导入图片">+ 图片</button>
+      </div>
+      <div id="layer-list" class="panel-scroll"></div>
+      <div class="panel-head"><span>项目</span></div>
+      <div id="quick-actions">
+        <button id="btn-save-project" class="quick-btn">保存项目</button>
+        <button id="btn-library" class="quick-btn">项目库</button>
+        <button id="btn-export-gcode" class="quick-btn">导出 G-code</button>
+        <label class="quick-toggle"><input type="checkbox" id="chk-toolpath"> 显示刀路</label>
+        <label class="quick-toggle"><input type="checkbox" id="chk-mock"> 模拟 GRBL</label>
+      </div>
+    </aside>
+
+    <section id="center">
+      <div id="preview-wrap">
+        <canvas id="preview-canvas"></canvas>
+        <div id="drop-overlay">松开以导入图片（PNG / JPG / GIF / BMP / WebP）</div>
+        <div id="preview-hud">
+          <span id="hud-info"><span class="hud-pc-hint">拖拽元素移动 · 滚轮缩放 · 双击文字编辑 · 可直接拖入图片</span><span class="android-only hud-android-hint">单指拖动 · 双指缩放 · 双击文字编辑</span></span>
+          <span class="hud-spacer"></span>
+          <button id="btn-zoom-out" class="mini-btn" title="缩小">−</button>
+          <span id="zoom-label">100%</span>
+          <button id="btn-zoom-in" class="mini-btn" title="放大">+</button>
+          <button id="btn-zoom-fit" class="mini-btn" title="适合窗口">适应</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="right-panel">
+      <div id="right-tabs" class="tabs">
+        <button data-tab="props" class="tab active">属性</button>
+        <button data-tab="laser" class="tab">激光</button>
+        <button data-tab="jog" class="tab">Jog</button>
+        <button data-tab="console" class="tab">控制台</button>
+      </div>
+      <div id="tab-props" class="tab-body"></div>
+      <div id="tab-laser" class="tab-body hidden"></div>
+      <div id="tab-jog" class="tab-body hidden"></div>
+      <div id="tab-console" class="tab-body hidden">
+        <div id="console-log" class="console-log"></div>
+        <div class="console-tools">
+          <button id="btn-console-clear" class="mini-btn">清空日志</button>
+          <label class="quick-toggle"><input type="checkbox" id="chk-autoscroll" checked> 自动滚动</label>
+        </div>
+        <div class="console-input-row">
+          <input id="console-input" class="sl-input" type="text" placeholder="输入 G-code / GRBL 指令，回车发送（如 $X、G0 X10 Y10）">
+          <button id="btn-console-send" class="mini-btn">发送</button>
+        </div>
+        <div class="panel-head"><span>自定义按钮</span></div>
+        <div id="custom-buttons-host"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer id="statusbar">
+    <span id="st-status" class="st-chip">未连接</span>
+    <span id="st-position">X: 0.000  Y: 0.000</span>
+    <span id="st-lines">行 0</span>
+    <span id="st-progress">已发 0 / 0</span>
+    <progress id="st-buffer" max="128" value="0"></progress>
+    <span id="st-time">预计 00:00</span>
+    <span class="st-spacer"></span>
+    <span id="st-overrides">S: 100%  G1: 100%  G0: 100%</span>
+    <span id="st-msg"></span>
+  </footer>
+</div>
+<div id="modal-root"></div>
+
+<script src="js/android-bridge.js"></script>
+<script src="js/ui-kit.js"></script>
+<script src="js/state.js"></script>
+<script src="js/serial-client.js"></script>
+<script src="js/port-utils.js"></script>
+<script src="js/grbl.js"></script>
+<script src="js/mock-grbl.js"></script>
+<script src="js/gcode/raster.js"></script>
+<script src="js/gcode/text.js"></script>
+<script src="js/gcode/svg.js"></script>
+<script src="js/gcode/emitter.js"></script>
+<script src="js/gcode/parser.js"></script>
+<script src="js/ui/library.js"></script>
+<script src="js/ui/grbl-config.js"></script>
+<script src="js/ui/custom-buttons.js"></script>
+<script src="js/preview.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ui/android-ui.js"></script>
+</body>
+</html>

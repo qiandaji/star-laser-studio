@@ -1,0 +1,72 @@
+/* StarLaser Studio — 对话框与面板 UI（项目库 / GRBL 配置 / 自定义按钮）
+   所有规则均限定在 .sl-lib-* / .sl-cfg-* / .sl-cbtn-* 命名空间内，复用 app.css 变量。 */
+
+/* ===== 项目库：SL.ProjectLibrary ===== */
+.sl-lib { display: flex; flex-direction: column; gap: 10px; min-height: 280px; }
+.sl-lib-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sl-lib-search { flex: 0 1 240px; min-width: 140px; height: 26px; border: 1px solid var(--border); border-radius: 4px; background: var(--input-bg); padding: 0 8px; outline: none; }
+.sl-lib-search:focus { border-color: var(--accent); }
+.sl-lib-fav-filter { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); white-space: nowrap; font-size: 12px; }
+.sl-lib-spacer { flex: 1; }
+.sl-lib-status { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.sl-lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; align-content: start; overflow: auto; min-height: 180px; max-height: min(56vh, 540px); padding: 2px; }
+.sl-lib-card { display: flex; flex-direction: column; min-width: 0; background: var(--panel-2); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.sl-lib-card:hover { border-color: var(--accent); }
+.sl-lib-thumb { position: relative; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--border-soft); }
+.sl-lib-thumb img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.sl-lib-thumb-empty { color: var(--muted); font-size: 11px; opacity: .65; }
+.sl-lib-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 7px 8px 4px; }
+.sl-lib-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-lib-meta { display: flex; flex-wrap: wrap; gap: 2px 8px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.sl-lib-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 4px 6px 7px; }
+.sl-lib-actions .sl-btn { height: 24px; padding: 0 8px; border-radius: 4px; font-size: 11.5px; }
+.sl-lib-fav { flex: 0 0 auto; width: 26px; height: 24px; padding: 0; border: 1px solid var(--border); border-radius: 4px; background: var(--panel); color: var(--muted); font-size: 14px; line-height: 1; cursor: default; }
+.sl-lib-fav:hover { border-color: var(--accent); }
+.sl-lib-fav.on { color: #f0b429; border-color: #f0b429; }
+.sl-lib-open { flex: 1; }
+.sl-lib-del { color: var(--danger); }
+.sl-lib-del:hover { background: var(--danger); border-color: var(--danger); color: #fff; }
+.sl-lib-empty { grid-column: 1 / -1; padding: 56px 12px; color: var(--muted); text-align: center; line-height: 1.8; }
+
+/* ===== GRBL 配置：SL.GrblConfigDialog ===== */
+.sl-cfg { display: flex; flex-direction: column; gap: 8px; min-height: 280px; }
+.sl-cfg-note { padding: 6px 9px; border: 1px solid var(--border-soft); border-radius: 5px; background: var(--panel-2); color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+.sl-cfg-note.sl-cfg-online { color: var(--ok); border-color: var(--ok); }
+.sl-cfg-note.sl-cfg-offline { color: var(--danger); }
+.sl-cfg-table-wrap { overflow: auto; max-height: min(52vh, 460px); border: 1px solid var(--border); border-radius: 6px; background: var(--input-bg); }
+.sl-cfg-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.sl-cfg-table thead th { position: sticky; top: 0; z-index: 1; padding: 6px 8px; background: var(--panel-2); color: var(--muted); font-weight: 600; text-align: left; border-bottom: 1px solid var(--border); }
+.sl-cfg-table tbody td { padding: 3px 8px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+.sl-cfg-table tbody tr:last-child td { border-bottom: 0; }
+.sl-cfg-table tbody tr:hover td { background: var(--panel); }
+.sl-cfg-key { width: 64px; font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 600; white-space: nowrap; }
+.sl-cfg-desc { color: var(--muted); }
+.sl-cfg-value { width: 160px; }
+.sl-cfg-input { width: 100%; height: 23px; padding: 0 6px; border: 1px solid var(--border); border-radius: 4px; background: var(--panel); color: var(--text); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; font-variant-numeric: tabular-nums; outline: none; }
+.sl-cfg-input:focus { border-color: var(--accent); }
+.sl-cfg-row-changed .sl-cfg-input { border-color: var(--accent-2); background: var(--panel-2); }
+.sl-cfg-row-changed .sl-cfg-key { color: var(--accent); }
+.sl-cfg-row-changed .sl-cfg-key::after { content: ' *'; }
+.sl-cfg-empty { padding: 34px 10px; color: var(--muted); text-align: center; line-height: 1.7; border: 1px dashed var(--border); border-radius: 6px; }
+.sl-cfg-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.sl-cfg-spacer { flex: 1; }
+.sl-cfg-file { max-width: 180px; color: var(--muted); font-size: 11px; }
+.sl-cfg-file::file-selector-button { height: 24px; margin-right: 6px; padding: 0 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--panel); color: var(--text); font-family: inherit; font-size: 11.5px; cursor: default; }
+
+/* ===== 自定义按钮面板：SL.CustomButtonsPanel ===== */
+.sl-cbtn { display: flex; flex-direction: column; gap: 6px; }
+.sl-cbtn-hint { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.sl-cbtn-list { display: flex; flex-direction: column; gap: 4px; }
+.sl-cbtn-row { display: flex; align-items: center; gap: 4px; }
+.sl-cbtn-send { flex: 1; min-width: 0; height: 27px; padding: 0 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--panel); color: var(--text); text-align: left; cursor: default; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-cbtn-send:hover { border-color: var(--accent); background: var(--panel-2); }
+.sl-cbtn-del { flex: 0 0 auto; height: 27px; padding: 0 7px; border: 1px solid var(--border); border-radius: 4px; background: transparent; color: var(--muted); font-size: 11px; cursor: default; }
+.sl-cbtn-del:hover { border-color: var(--danger); color: var(--danger); }
+.sl-cbtn-empty { padding: 10px 6px; border: 1px dashed var(--border); border-radius: 5px; color: var(--muted); font-size: 11.5px; text-align: center; }
+.sl-cbtn-form { display: flex; flex-direction: column; gap: 5px; padding-top: 7px; border-top: 1px solid var(--border-soft); }
+.sl-cbtn-name { width: 100%; height: 26px; padding: 0 7px; border: 1px solid var(--border); border-radius: 4px; background: var(--input-bg); color: var(--text); outline: none; }
+.sl-cbtn-code { width: 100%; height: 54px; padding: 5px 7px; border: 1px solid var(--border); border-radius: 4px; background: var(--input-bg); color: var(--text); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.45; resize: vertical; outline: none; }
+.sl-cbtn-name:focus, .sl-cbtn-code:focus { border-color: var(--accent); }
+.sl-cbtn-add-row { display: flex; justify-content: flex-end; }
+.sl-cbtn-add { height: 26px; padding: 0 12px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: #fff; font-weight: 600; cursor: default; }
+.sl-cbtn-add:hover { background: var(--accent-2); border-color: var(--accent-2); }

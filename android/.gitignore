@@ -1,0 +1,10 @@
+# Gradle / build outputs
+.gradle/
+.kotlin/
+app/build/
+build/
+local.properties
+*.iml
+
+# OS
+.DS_Store

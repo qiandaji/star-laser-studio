@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- laser beam -->
+    <path android:fillColor="#FFB347" android:pathData="M54,22 L60,44 L80,44 L64,56 L70,78 L54,65 L38,78 L44,56 L28,44 L48,44 Z" />
+    <path android:fillColor="#FFE2B0" android:pathData="M54,30 L57,42 L69,42 L60,49 L63,61 L54,54 L45,61 L48,49 L39,42 L51,42 Z" />
+    <!-- work bed -->
+    <path android:fillColor="#5BA3FF" android:pathData="M24,84 L84,84 L84,88 L24,88 Z" />
+</vector>
